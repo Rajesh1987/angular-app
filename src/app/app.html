@@ -1,0 +1,92 @@
+<h1>Counter App</h1>
+<p>Current Count: {{ count }}</p>
+<button class="btn bg-red" (click)="handleCounter('inc')">Increment</button>
+<button class="btn bg-blue" (click)="handleCounter('dec')">Decrement</button>
+<button class="btn bg-green" (click)="handleCounter('res')">Reset</button>    
+
+<h1>Angular 21 Tutorial</h1>
+<p>Today's Date: {{ today | date:'fullDate' }}</p>
+<p>Current Time: {{ today | date:'shortTime' }}</p>
+
+@if (val === 10) {
+  <h2>Welcome to if</h2>
+} @else if (val === 20) {
+  <h2>Welcome to else if</h2>
+} @else {
+  <h2>else Loading...</h2>
+}
+
+@for (item of items; track item) {
+  <h3>{{ item }}</h3> 
+}
+
+@for (student of students;track student.name) {
+  <h3>{{ student.name }} - {{ student.age }}</h3> 
+}   
+
+@switch (val) {
+  @case (10) {
+    <h2>Value is 10</h2>
+  }
+  @case (20) {
+    <h2>Value is 20</h2>
+  }
+  @default {
+    <h2>Value is something else</h2>
+  }
+} 
+
+  <input type="text" [(ngModel)]="name" placeholder="Enter your name" />
+  <h2>Your name is: {{ name | uppercase }}</h2> 
+
+  <ul>
+    <li><a routerLink="/login" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Login</a></li>
+    <li><a routerLinkActive="active" routerLink="/about">About</a></li>
+    <li><a routerLinkActive="active" routerLink="/contact">Contact</a></li>
+    <li><a routerLinkActive="active" [routerLink]="['/profile',{ name: 'Rajesh'}]">Profile</a></li>
+  </ul> 
+    <router-outlet></router-outlet>
+
+    <h1>Basic of Reactive forms</h1>
+    <form>
+      <label for="fname">First Name:</label>
+      <input type="text" id="fname" name="fname" [formControl]="firstName" />
+      <br /><br />
+      <label for="mname">Middle Name:</label>
+      <input type="text" id="mname" name="mname" [formControl]="middleName" />
+      <br /><br />
+    <label for="lname">Last Name:</label>
+      <input type="text" id="lname" name="lname" [formControl]="lastName" />
+      <br /><br />
+      <button type="button" (click)="submitForm()">Submit</button>
+    </form>
+    <h2>Your full name is: {{ getFullName() }}</h2>
+
+    <div>
+      <h1>Product List</h1>
+      @for (product of products; track product.id) {
+        <!--console.log('Rendering product:', product); -->
+        
+        <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+          <h3>{{ product.title }}</h3>
+          <p>Price: ${{ product.price }}</p>
+          <p>{{ product.description }}</p>
+        </div>
+        }
+    </div>
+
+    <div>
+      <h1>User List</h1>
+      @for (user of users; track user.id) {
+        <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+          <h3>{{ user.username }}</h3>
+          <p>Location: {{ user.location }}</p>
+        </div>
+      }
+    </div>
+
+
+
+   
+
+

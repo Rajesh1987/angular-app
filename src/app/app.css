@@ -1,0 +1,22 @@
+.btn{
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 1px solid;
+    margin: 10px;
+    color: black;
+}
+
+.bg-red{
+    background-color: red;
+}   
+.bg-blue{
+    background-color: blue;
+}
+.bg-green{
+    background-color: green;
+}
+.active{
+    border: 3px solid black;
+    background-color: yellow;
+}
